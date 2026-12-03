@@ -1,0 +1,41 @@
+### 1. GET - lista wszystkich osób (200 OK)
+GET http://localhost:53736/api/people
+
+### 2. GET - pojedyncza osoba (200 OK)
+GET http://localhost:53736/api/people/0
+
+### 3. GET - nieistniejący indeks (404 Not Found)
+GET http://localhost:53736/api/people/99
+
+### 4. POST - dodanie nowej osoby (201 Created)
+POST http://localhost:53736/api/people
+Content-Type: application/json
+
+{
+  "firstName": "Piotr",
+  "familyName": "Zieliński"
+}
+
+### 5. PUT - edycja osoby o indeksie 0 (200 OK)
+PUT http://localhost:53736/api/people/0
+Content-Type: application/json
+
+{
+  "firstName": "Janusz",
+  "familyName": "Kowalski"
+}
+
+### 6. PUT - edycja nieistniejącej osoby (404 Not Found)
+PUT http://localhost:53736/api/people/99
+Content-Type: application/json
+
+{
+  "firstName": "Test",
+  "familyName": "Testowy"
+}
+
+### 7. DELETE - usunięcie osoby o indeksie 1 (204 No Content)
+DELETE http://localhost:53736/api/people/1
+
+### 8. DELETE - usunięcie nieistniejącej osoby (404 Not Found)
+DELETE http://localhost:53736/api/people/99

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Szczegóły osoby</title>
+</head>
+<body>
+<h1>Szczegóły osoby</h1>
+
+<div th:if="${person != null}">
+    <p><strong>Imię:</strong> <span th:text="${person.firstName}">Jan</span></p>
+    <p><strong>Nazwisko:</strong> <span th:text="${person.familyName}">Kowalski</span></p>
+</div>
+
+<div th:if="${person == null}">
+    <p>Nie znaleziono osoby o podanym indeksie.</p>
+</div>
+
+<p><a th:href="@{/people}">Powrót do listy</a></p>
+</body>
+</html>
