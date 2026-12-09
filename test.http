@@ -1,0 +1,92 @@
+### 1. POST - dodanie pierwszej lokalizacji (id = 1)
+POST http://localhost:53736/api/locations
+Content-Type: application/json
+
+{
+  "city": "Szczecin",
+  "country": "Polska",
+  "latitude": 53.4285,
+  "longitude": 14.5528
+}
+
+### 2. POST - dodanie drugiej lokalizacji w tym samym kraju (id = 2, do testu stronicowania)
+POST http://localhost:53736/api/locations
+Content-Type: application/json
+
+{
+  "city": "Gdańsk",
+  "country": "Polska",
+  "latitude": 54.3520,
+  "longitude": 18.6466
+}
+
+### 3. POST - dodanie trzeciej lokalizacji (id = 3, do późniejszego usunięcia)
+POST http://localhost:53736/api/locations
+Content-Type: application/json
+
+{
+  "city": "Berlin",
+  "country": "Niemcy",
+  "latitude": 52.5200,
+  "longitude": 13.4050
+}
+
+### 4. POST - dodanie starszego pomiaru dla lokalizacji 1
+POST http://localhost:53736/api/measurements
+Content-Type: application/json
+
+{
+  "date": "2026-12-01",
+  "celsius": 4.5,
+  "location": "http://localhost:53736/api/locations/1"
+}
+
+### 5. POST - dodanie nowszego pomiaru dla lokalizacji 1
+POST http://localhost:53736/api/measurements
+Content-Type: application/json
+
+{
+  "date": "2026-12-08",
+  "celsius": 1.2,
+  "location": "http://localhost:53736/api/locations/1"
+}
+
+### 6. GET - pobranie wszystkich lokalizacji
+GET http://localhost:53736/api/locations
+
+### 7. GET - pobranie wszystkich pomiarów
+GET http://localhost:53736/api/measurements
+
+### 8. PUT - pełna aktualizacja lokalizacji 1 (trzeba podać wszystkie pola)
+PUT http://localhost:53736/api/locations/1
+Content-Type: application/json
+
+{
+  "city": "Szczecin",
+  "country": "Polska",
+  "latitude": 53.4300,
+  "longitude": 14.5500
+}
+
+### 9. PATCH - częściowa aktualizacja lokalizacji 1 (tylko jedno pole)
+PATCH http://localhost:53736/api/locations/1
+Content-Type: application/json
+
+{
+  "latitude": 53.4310
+}
+
+### 10. Query method - wyszukanie lokalizacji po mieście
+GET http://localhost:53736/api/locations/search/findByCity?city=Szczecin
+
+### 11. Query method - wyszukanie lokalizacji po kraju ze stronicowaniem (1 wynik na stronę)
+GET http://localhost:53736/api/locations/search/findByCountry?country=Polska&page=0&size=1
+
+### 12. Query method - pomiary od wskazanej daty dla lokalizacji 1 ze stronicowaniem
+GET http://localhost:53736/api/measurements/search/findByDateGreaterThanEqualAndLocation?date=2026-12-05&location=http://localhost:53736/api/locations/1&page=0&size=5
+
+### 13. DELETE - usunięcie pomiaru 2
+DELETE http://localhost:53736/api/measurements/2
+
+### 14. DELETE - usunięcie lokalizacji 3
+DELETE http://localhost:53736/api/locations/3
